@@ -3,6 +3,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ReceiptsModule } from './module/receipts/receipts.module';
+import { NotificationsModule } from './module/notifications/notifications.module';
+import { OrdersModule } from './module/orders/orders.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { ReceiptsModule } from './module/receipts/receipts.module';
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
     }),
     ReceiptsModule,
+    NotificationsModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
