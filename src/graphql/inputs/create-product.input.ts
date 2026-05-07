@@ -1,5 +1,12 @@
 import { Field, Float, ID, InputType } from '@nestjs/graphql';
-import { IsNotEmpty, IsNumber, IsPositive, IsString } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsPositive,
+  IsString,
+} from 'class-validator';
 
 @InputType()
 export class CreateProductInput {
@@ -14,6 +21,7 @@ export class CreateProductInput {
   price!: number;
 
   @Field(() => ID)
-  @IsNumber()
+  @Type(() => Number)
+  @IsInt()
   categoryId!: number;
 }
